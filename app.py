@@ -1,17 +1,3 @@
-"""
-CafeMatch Pontianak — versi Streamlit (v2).
-Jalankan lokal: streamlit run app.py
-
-Perubahan utama dibanding versi sebelumnya (menyamai versi Flask yang lama):
-- Urut berdasarkan jarak (pilih titik acuan atau isi koordinat sendiri)
-- Setelah masuk/daftar, pengguna kembali ke halaman semula; "Simpan" dari tamu
-  langsung diterapkan setelah masuk
-- Pencarian foto mendukung folder cafes/ dan static/cafes/ plus ALIAS, dan di-cache
-- Aspek ulasan boleh dilewati (tersimpan kosong, tidak dipaksa 3)
-- Tombol memakai callback (tanpa rerun berlebihan), koneksi DB dibuka-tutup rapi
-- Kartu kafe, chip fasilitas, bar kecocokan, dan tampilan detail dirapikan
-- Tinggi semua kartu kafe diseragamkan (foto, judul, harga, deskripsi, chip)
-"""
 from __future__ import annotations
 
 import difflib
