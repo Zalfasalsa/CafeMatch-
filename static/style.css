@@ -78,13 +78,13 @@ select{cursor:pointer;padding-right:8px;border-radius:99px;padding:8px 14px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--g);outline-offset:1px;border-color:var(--g)}
 
 /* Kartu kafe */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
-.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));grid-auto-rows:1fr;align-items:stretch;gap:22px}
+.card{position:relative;display:flex;flex-direction:column;height:100%;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);border-color:var(--g);box-shadow:0 18px 36px -18px rgba(13,42,46,.35)}
 .stretch{position:absolute;inset:0;z-index:1}
 .stretch:focus-visible{outline:3px solid var(--g);outline-offset:-3px;border-radius:var(--r)}
 .card a:not(.stretch),.card form{position:relative;z-index:2}
-.cover{position:relative;height:172px;background:linear-gradient(160deg,hsl(var(--h) 38% 58%),hsl(var(--h) 42% 24%));overflow:hidden}
+.cover{position:relative;flex:none;height:172px;background:linear-gradient(160deg,hsl(var(--h) 38% 58%),hsl(var(--h) 42% 24%));overflow:hidden}
 .cover:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.28),transparent 45%),repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 2px,transparent 2px 14px)}
 .cupart{position:absolute;right:16px;bottom:-6px;width:116px;height:116px;color:#fff;opacity:.3;pointer-events:none}
 .cover.big{height:300px;border-radius:26px;margin:14px 0 22px}.cover.big .cupart{width:190px;height:190px;right:36px;bottom:-10px}
@@ -99,18 +99,19 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--g);outline-offse
 .heart:hover{transform:scale(1.1)}
 .heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .heart.on{background:#c8493b;color:#fff}.heart.on svg{fill:currentColor}
-.cbody{padding:15px 18px 18px;display:flex;flex-direction:column;gap:9px}
+.cbody{padding:15px 18px 18px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cbody h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .loc{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;margin:0;font-size:13.5px}
 .loc .ico{margin-right:3px}.loc a{color:var(--mute)}.loc a:hover{color:var(--g)}
 .km{color:var(--g)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12.5px;color:var(--ink);text-decoration:none;background:var(--card);transition:background .15s,border-color .15s}
 a.chip:hover{border-color:var(--g);background:var(--gl)}
 .chip.star{color:#8a6210;border-color:color-mix(in srgb,var(--star) 55%,var(--line));background:var(--goldl);font-weight:600}.chip.star .ico{fill:var(--star)}
 @media (prefers-color-scheme:dark){.chip.star{color:var(--gold)}}
 .chip.solid{background:var(--gl);color:var(--gd);border-color:transparent}
 .chips.lg .chip{padding:6px 15px;font-size:14px}
-.why{margin:2px 0 0;padding:8px 12px;border-radius:12px;background:var(--gl);color:var(--gd);font-size:13px}
+.why{margin:2px 0 0;padding:8px 12px;border-radius:12px;background:var(--gl);color:var(--gd);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 /* Detail */
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px;color:var(--mute)}.crumbs a{color:var(--mute)}.crumbs a:hover{color:var(--g)}.crumbs b{color:var(--ink);font-weight:600}
@@ -193,6 +194,7 @@ textarea{resize:vertical;border-radius:14px}
   .grid{grid-template-columns:1fr}.editlink{margin-left:0}
 }
 
+/* Foto kafe */
 .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .cover:has(.photo):before{z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 38%,transparent 62%,rgba(0,0,0,.28))}
 .tag{z-index:2}
