@@ -10,6 +10,7 @@ Perubahan utama dibanding versi sebelumnya (menyamai versi Flask yang lama):
 - Aspek ulasan boleh dilewati (tersimpan kosong, tidak dipaksa 3)
 - Tombol memakai callback (tanpa rerun berlebihan), koneksi DB dibuka-tutup rapi
 - Kartu kafe, chip fasilitas, bar kecocokan, dan tampilan detail dirapikan
+- Tinggi semua kartu kafe diseragamkan (foto, judul, harga, deskripsi, chip)
 """
 from __future__ import annotations
 
@@ -300,16 +301,26 @@ def inject_css():
     div.stButton > button:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
     [data-testid="stForm"] { background:#fff; padding:1rem 1.2rem; border-radius:16px; border:1px solid var(--line); }
 
-    .ph { height:150px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    /* Foto kartu: tinggi seragam, dipotong rapi */
+    div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stImage"] img {
+      width:100%; height:180px; object-fit:cover; border-radius:12px; }
+    .ph { height:180px; border-radius:12px; display:flex; align-items:center; justify-content:center;
       background:linear-gradient(135deg,#d3e8e5,#eef5f3); color:var(--teal);
       font:600 2.6rem 'Fraunces',serif; margin-bottom:.4rem; }
-    .cname { font:600 1.25rem 'Fraunces',serif; color:var(--ink); margin:.35rem 0 .1rem; line-height:1.25; }
-    .meta { color:var(--muted); font-size:.88rem; margin-bottom:.35rem; }
+
+    /* Teks kartu: tinggi tetap supaya semua kartu sejajar */
+    .cname { font:600 1.25rem 'Fraunces',serif; color:var(--ink); margin:.35rem 0 .1rem; line-height:1.25;
+      display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; height:2.5em; }
+    .meta { color:var(--muted); font-size:.88rem; margin-bottom:.35rem;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .open { color:#1d7a4a; font-weight:600; } .closed { color:#8a6d3b; font-weight:600; }
     .rate { font-weight:600; color:var(--ink); }
     .price { color:var(--teal); font-weight:600; font-size:.95rem; }
-    .desc { color:#3b5457; font-size:.92rem; line-height:1.5; margin:.35rem 0 .5rem; }
+    .rp { line-height:1.45; height:2.9rem; overflow:hidden; }
+    .desc { color:#3b5457; font-size:.92rem; line-height:1.5; margin:.35rem 0 .5rem;
+      display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; height:4.2rem; }
     .chips { display:flex; flex-wrap:wrap; gap:.3rem; margin:.2rem 0 .6rem; }
+    .chips.cc { height:3.6rem; overflow:hidden; align-content:flex-start; }
     .chip { background:var(--mist); color:var(--deep); border-radius:999px;
       padding:.12rem .6rem; font-size:.78rem; font-weight:500; }
     .chip.more { background:transparent; border:1px solid var(--line); color:var(--muted); }
@@ -350,9 +361,9 @@ def cafe_card(cafe, user, ctx: str):
         st.markdown(
             f'<div class="cname">{esc(cafe["name"])}</div>'
             f'<div class="meta">{esc(cafe["kecamatan"] or "")} · {status}{dist}</div>'
-            f'<div>{rating} · <span class="price">{esc(price_range(cafe))}</span></div>'
+            f'<div class="rp">{rating} · <span class="price">{esc(price_range(cafe))}</span></div>'
             f'<div class="desc">{esc(desc)}</div>'
-            f'<div class="chips">{chips}</div>'
+            f'<div class="chips cc">{chips}</div>'
             f'<div class="match-row"><span>Kecocokan</span><span>{match}%</span></div>'
             f'<div class="match"><div style="width:{match}%"></div></div>',
             unsafe_allow_html=True)
